@@ -1,0 +1,8 @@
+Como esta práctica se hizo el año pasado, este año cambíe de ordenador, el anterior lo tuve que resetear y decidí no guardar nada... 
+Vamos a pedir a la IA que desarrolle el esquema de la base de datos planteado el año pasado ya que esta asignatura considero que no trata 
+de evaluar al alumno por como realiza esquemas relacionales si no de como puedo administrar una base datos.
+
+Además, no sé como funciona un administrador de bases de datos en la vida real, pero no se porqué me da la pequeña idea de normalmente 
+tienen la suficiente idea como para tener una idea general de como funciona cada base de datos, pero no de cómo funcionan cosas específicas,
+así si esto es así, me va a venir muy bien para prácticar, ya que la práctica la hice el año pasado, por lo que algo de idea tengo de que va
+pero no me acuerdo de cosas concretas.
