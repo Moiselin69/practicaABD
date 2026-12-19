@@ -1,0 +1,75 @@
+En este apartado B nos piden dos transacciones que se bloqueen mutuamente para que salte el interbloqueo. 
+Recordemos que hay dos tipos de bloqueos (hay 6 pero no vamos a contar IX e IS, ni el de brecha ni el otro que no me acuerdo ni como se llama).
+1. El bloqueo compartido
+2. El bloqueo exclusivo
+Recordemos además que InnoDB permite realizar bloqueos a tablas enteras como a filas concretas. 
+En la gran mayoría de veces el bloqueo se establece solo a nivel de filas o conjunto de filas. 
+
+#####--BLOQUEO COMPARTIDO
+- Que permiten a otras transacciones: 
+1. Realizar lecturas normales 
+2. Realizar bloqueos compartidos en las mismas filas 
+- QUE NO PERMITEN a otras transacciones: 
+1. Realizar bloqueos exclusivos en los datos bloqueados. 
+2.Ejecutar escrituras (UPDATE, DELETE) sobre los datos bloqueados (véase que si tienes un conjunto de datos bloqueados con un identificador común, 
+no se va a poder borrar o insertar ningún dato con ese identificador común). 
+- ¿Cómo puede ser generado? 
+1. Cuando se realiza un UPDATE o INSERT en una tabla X que tiene una clave foránea a la tabla Y.  En este caso se realizaría un bloqueo compartido a la 
+fila de la tabla Y que aparezca la clave foránea de X.  
+2. De forma explícita con un SELECT ..... FOR SHARE o SELECT ..... LOCK IN SHARE MODE 
+3. LOCK TABLES nombreTabla READ, la cúal aplica un bloqueo compartido a toda la tabla.  
+
+#####-- BLOQUEO EXCLUSIVO
+- Que permiten a otras transacciones:  
+1. Realizar lecturas simples. 
+- QUE NO PERMITEN a otras transacciones 
+1. UPDATE 
+2. DELETE 
+3. INSERT dentro del rango de datos bloqueados 
+4. Aplicar cualquier tipo de bloqueo al rango de datos bloqueados 
+-¿Cómo puede ser generado? 
+1. UPDATE. Bloquea a todas filas implicadas  
+2. DELETE . Bloquea a todas filas implicadas 
+3. INSERT. Bloquea esa misma fila que se va a insertar 
+4. LOCK TABLES nombreTabla WRITE. Aplica bloqueo exclusivo a la tabla 
+
+
+A continuación cito textualmente del enunciado B:
+Para el cálculo de estadísticas se usará un procedimiento almacenado que tomará como parámetro el identificador de cada compañía (se invoca
+para cada compañía). La aplicación que genera estadísticas calcula los destinos de cada compañía para el próximo mes
+
+Es decir en castellano al uso que creemos un procedimiento que introduciéndole el id de la compañía calcule el total de destinos de esa compañía para 
+el próximo mes y poner que esa compañia ya ha sido actualizada. (Para ello habrá que añadir una columna a la tabla de aerolinea, yo la voy a llamar dst_totales.
+
+use aeropuerto_pnr;
+DELIMITER //
+CREATE PROCEDURE destinos_mes(IN id_compania INT, OUT numDestinos INT) 
+BEGIN
+DECLARE numDestions INT DEFAULT 0;
+SELECT COUNT(id_vuelo) INTO numDestinos from vuelo where id_aerolinea=id_compania;
+UPDATE aerolinea SET dst_totales=numDestinos where id_aerolinea=id_compania;
+END //
+DELIMITER ;
+
+Como observamos este select no crea ningún tipo de bloqueo pero si lo genera el update ya que va a crear un bloqueo exclusivo a esa misma aerolinea.
+
+Ahora la carga masiva de vuelos, no son más que insert de vuelos, y ¿que bloqueos ocurren cuando se hace un insert de vuelos?
+Se realiza el bloqueo exclusivo de la fila de ese mismo vuelo y se realiza un bloqueo compartido sobre la aerolinea de ese mismo vuelo (ya que vuelo tiene clave foranea hacia
+aerolinea).
+Imaginemos el siguiente caso (1 corresponde a la transacción 1, y 2 a la transaccion 2)
+1. T1 inserta un vuelo de rayn air (bloqueo exclusivo a ese vuelo concreto y bloqueo compartido a esa misma aerolinea)
+2. T2 llama al procedimiento anterior para la compañía de iberia (bloqueo exclusivo a esa aerolinea)
+3. T1 inserta un vuelo de la compañia iberia (requiere bloqueo exclusivo de ese vuelo y bloqueo compartido de la aerolinea)
+...
+Bingo, primera transacción que tiene bloqueo ya que al realizar esa acción crearemos un bloqueo compartido hacia la aerolinea iberia, ¿y que ha pasado con la transaccion 2
+anteriormente? que ha bloqueado exclusivamente a esa aerolinea y ahora la transacción 1 se queda esperando a realizar ese insert
+4. Espera T1
+2. T2 llama al procedimiento anterior para la compañia de ryan air ( bloqueo exclsuivo para esa aerolinea)
+...
+Y el segundo bingo. Recordemos que la transaccion 1, hizo un insert de un vuelo de esta compañia. Este insert hizo bloqueo exclusivo al mismo vuelo y bloqueo compartido a esa misma aerolinea
+por lo que ahora ese bloqueo exclusivo no se va a poder ejecutar y se va a quedar esperando.
+
+Y CATACLAS, interbloqueo al canto. 
+
+Ahora la diferencia entre tener el nivel de aislamiento en lo más permisivo posible (READ UNCOMMITTED;) y tener la detección de interbloqueos a tener el nivel de aislamiento por defecto de InnoDB y tener la detección activada es que en el segundo caso la detección salta instantaneamente dando error en la transacción 2 y terminandola y ejectuando la primera transaccion y en el primer caso las dos transacciones esperan el timeout y si se llega se terminó la transaccion y da error.
+
