@@ -51,4 +51,23 @@ UPDATE aerolinea SET dst_totales=numDestinos where id_aerolinea=id_compania;
 END //
 DELIMITER ;
 
-Como observamos este select no crea ningún tipo de bloqueo 
+Como observamos este select no crea ningún tipo de bloqueo pero si lo genera el update ya que va a crear un bloqueo exclusivo a esa misma aerolinea.
+
+Ahora la carga masiva de vuelos, no son más que insert de vuelos, y ¿que bloqueos ocurren cuando se hace un insert de vuelos?
+Se realiza el bloqueo exclusivo de la fila de ese mismo vuelo y se realiza un bloqueo compartido sobre la aerolinea de ese mismo vuelo (ya que vuelo tiene clave foranea hacia
+aerolinea).
+Imaginemos el siguiente caso (1 corresponde a la transacción 1, y 2 a la transaccion 2)
+1. T1 inserta un vuelo de rayn air (bloqueo exclusivo a ese vuelo concreto y bloqueo compartido a esa misma aerolinea)
+2. T2 llama al procedimiento anterior para la compañía de iberia (bloqueo exclusivo a esa aerolinea)
+3. T1 inserta un vuelo de la compañia iberia (requiere bloqueo exclusivo de ese vuelo y bloqueo compartido de la aerolinea)
+...
+Bingo, primera transacción que tiene bloqueo ya que al realizar esa acción crearemos un bloqueo compartido hacia la aerolinea iberia, ¿y que ha pasado con la transaccion 2
+anteriormente? que ha bloqueado exclusivamente a esa aerolinea y ahora la transacción 1 se queda esperando a realizar ese insert
+4. Espera T1
+2. T2 llama al procedimiento anterior para la compañia de ryan air ( bloqueo exclsuivo para esa aerolinea)
+...
+Y el segundo bingo. Recordemos que la transaccion 1, hizo un insert de un vuelo de esta compañia. Este insert hizo bloqueo exclusivo al mismo vuelo y bloqueo compartido a esa misma aerolinea
+por lo que ahora ese bloqueo exclusivo no se va a poder ejecutar y se va a quedar esperando.
+
+Y CATACLAS, interbloqueo al canto
+
