@@ -1,0 +1,36 @@
+En este apartado B nos piden dos transacciones que se bloqueen mutuamente para que salte el interbloqueo. 
+Recordemos que hay dos tipos de bloqueos (hay 6 pero no vamos a contar IX e IS, ni el de brecha ni el otro que no me acuerdo ni como se llama).
+1. El bloqueo compartido
+2. El bloqueo exclusivo
+Recordemos además que InnoDB permite realizar bloqueos a tablas enteras como a filas concretas. 
+En la gran mayoría de veces el bloqueo se establece solo a nivel de filas o conjunto de filas. 
+
+#####--BLOQUEO COMPARTIDO
+- Que permiten a otras transacciones: 
+1. Realizar lecturas normales 
+2. Realizar bloqueos compartidos en las mismas filas 
+- QUE NO PERMITEN a otras transacciones: 
+1. Realizar bloqueos exclusivos en los datos bloqueados. 
+2.Ejecutar escrituras (UPDATE, DELETE) sobre los datos bloqueados (véase que si tienes un conjunto de datos bloqueados con un identificador común, 
+no se va a poder borrar o insertar ningún dato con ese identificador común). 
+- ¿Cómo puede ser generado? 
+1. Cuando se realiza un UPDATE o INSERT en una tabla X que tiene una clave foránea a la tabla Y.  En este caso se realizaría un bloqueo compartido a la 
+fila de la tabla Y que aparezca la clave foránea de X.  
+2. De forma explícita con un SELECT ..... FOR SHARE o SELECT ..... LOCK IN SHARE MODE 
+3. LOCK TABLES nombreTabla READ, la cúal aplica un bloqueo compartido a toda la tabla.  
+
+#####-- BLOQUEO EXCLUSIVO
+- Que permiten a otras transacciones:  
+1. Realizar lecturas simples. 
+- QUE NO PERMITEN a otras transacciones 
+1. UPDATE 
+2. DELETE 
+3. INSERT dentro del rango de datos bloqueados 
+4. Aplicar cualquier tipo de bloqueo al rango de datos bloqueados 
+-¿Cómo puede ser generado? 
+1. UPDATE. Bloquea a todas filas implicadas  
+2. DELETE . Bloquea a todas filas implicadas 
+3. INSERT. Bloquea esa misma fila que se va a insertar 
+4. LOCK TABLES nombreTabla WRITE. Aplica bloqueo exclusivo a la tabla 
+
+
