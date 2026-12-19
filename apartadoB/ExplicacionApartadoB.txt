@@ -34,3 +34,21 @@ fila de la tabla Y que aparezca la clave foránea de X.
 4. LOCK TABLES nombreTabla WRITE. Aplica bloqueo exclusivo a la tabla 
 
 
+A continuación cito textualmente del enunciado B:
+Para el cálculo de estadísticas se usará un procedimiento almacenado que tomará como parámetro el identificador de cada compañía (se invoca
+para cada compañía). La aplicación que genera estadísticas calcula los destinos de cada compañía para el próximo mes
+
+Es decir en castellano al uso que creemos un procedimiento que introduciéndole el id de la compañía calcule el total de destinos de esa compañía para 
+el próximo mes y poner que esa compañia ya ha sido actualizada. (Para ello habrá que añadir una columna a la tabla de aerolinea, yo la voy a llamar dst_totales.
+
+use aeropuerto_pnr;
+DELIMITER //
+CREATE PROCEDURE destinos_mes(IN id_compania INT, OUT numDestinos INT) 
+BEGIN
+DECLARE numDestions INT DEFAULT 0;
+SELECT COUNT(id_vuelo) INTO numDestinos from vuelo where id_aerolinea=id_compania;
+UPDATE aerolinea SET dst_totales=numDestinos where id_aerolinea=id_compania;
+END //
+DELIMITER ;
+
+Como observamos este select no crea ningún tipo de bloqueo 
