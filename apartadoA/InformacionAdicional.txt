@@ -1,3 +1,4 @@
+-- ANTES DE EMPEZAR PARA DEJAR CLARAS ALGUNAS COSAS
 Como esta práctica se hizo el año pasado, este año cambíe de ordenador, el anterior lo tuve que resetear y decidí no guardar nada... 
 Vamos a pedir a la IA que desarrolle el esquema de la base de datos planteado el año pasado ya que esta asignatura considero que no trata 
 de evaluar al alumno por como realiza esquemas relacionales si no de como puedo administrar una base datos.
@@ -6,3 +7,12 @@ Además, no sé como funciona un administrador de bases de datos en la vida real
 tienen la suficiente idea como para tener una idea general de como funciona cada base de datos, pero no de cómo funcionan cosas específicas,
 así si esto es así, me va a venir muy bien para prácticar, ya que la práctica la hice el año pasado, por lo que algo de idea tengo de que va
 pero no me acuerdo de cosas concretas.
+
+-- PROCEDEMOS A REALIZAR EL APARTADO A
+Después de que la IA nos haya generado el script para iniciar la base de datos, hay que llevarla a nuestro entorno. 
+Tenemos dos maneras
+1. Pasar el script mediante el comando scp
+2. Copiar y pegar en vi
+Yo que soy más perro que niebla prefiero copiar y pegar :)
+
+Una vez copiado, en mi caso ejecutaremos el comando sudo mysql < aeropuerto_pnr.sql y lo tendría ya puesto en producción
