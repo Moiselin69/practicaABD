@@ -1,0 +1,9 @@
+Como hay que hacer diferentes pruebas, y las pruebas es mejor que se parezca algo a la realidad, vamos a poblar la base de datos.
+Para ello pedí a la IA un script en python que lo que hace es generarme datos aleatoriamente.
+
+Habrá que realizar lo siguiente:
+1. Tener python3venv instalado 
+2. Entrar al entorno con 'source .venv/bin/activate' 
+3. Instalar faker con pip install faker
+4. Ejecutar el script de python
+5. Se habrá generado un script .sql el cual habrá que meterlo a la base de datos (sudo mysql < datos_aeropuerto.sql)
