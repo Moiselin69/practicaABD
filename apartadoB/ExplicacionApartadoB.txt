@@ -69,5 +69,7 @@ anteriormente? que ha bloqueado exclusivamente a esa aerolinea y ahora la transa
 Y el segundo bingo. Recordemos que la transaccion 1, hizo un insert de un vuelo de esta compañia. Este insert hizo bloqueo exclusivo al mismo vuelo y bloqueo compartido a esa misma aerolinea
 por lo que ahora ese bloqueo exclusivo no se va a poder ejecutar y se va a quedar esperando.
 
-Y CATACLAS, interbloqueo al canto
+Y CATACLAS, interbloqueo al canto. 
+
+Ahora la diferencia entre tener el nivel de aislamiento en lo más permisivo posible (READ UNCOMMITTED;) y tener la detección de interbloqueos a tener el nivel de aislamiento por defecto de InnoDB y tener la detección activada es que en el segundo caso la detección salta instantaneamente dando error en la transacción 2 y terminandola y ejectuando la primera transaccion y en el primer caso las dos transacciones esperan el timeout y si se llega se terminó la transaccion y da error.
 
