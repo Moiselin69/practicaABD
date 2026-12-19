@@ -6,3 +6,10 @@ Ahora como hemos visto en el apartado B, para que no haya interbloqueos lo mejor
 La transacción antes de meter el commit introducirá a la aplicación 150 vuelos. Elegí 150 porque estimo que con unos 300 000 pasajeros
 y 200 destinos al mes, y suponiendo que por cada vuelo van 80 personas, nos da un total de 3750 vuelos. Como hacer un commit (escritura en disco) son unos 0.5s,
 Con 150 vuelos habría que hacer 25 commits lo cúal serían unos 12,5 segundos, un tiempo razonable
+
+Hay tablas que tienen claves foráneas asociadas con vuelos, pero están relacionado con la escala, los pasaje de los viajeros... etc, es decir la introducción de datos 
+en estas tablas será post insertar el vuelo.
+
+Luego para la aplicación que extrae estadísticas de las aerlolíneas, lo mejor es que por cada estadística que se saca y actualiza en la tabla, ese procedimiento sea una transacción.
+
+Para la extracción de datos para el pnr no hace falta establecer ninguna trasacción porque solo es leer datos.
