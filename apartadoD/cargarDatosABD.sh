@@ -9,7 +9,7 @@ sudo chmod 640 "$SECURE_DIR$NOMBRE_FICHERO"
 mysql --login-path=insertar_ficheros --database="$NOMBRE_DB" -e "
 LOAD DATA INFILE '$SECURE_DIR$NOMBRE_FICHERO'
 INTO TABLE vuelo
-FIELDS TERMINATED BY ','
+FIELDS TERMINATED BY '\t'
 ENCLOSED BY '\"'
 LINES TERMINATED BY '\n'
 IGNORE 1 ROWS
@@ -20,5 +20,6 @@ if [ $? -eq 0 ]; then
         echo "Carga completada correctamente"
 else
         echo "Error al cargar el fichero." >&2
+        mv "$SECURE_DIR$NOMBRE_FICHERO" "$HOME"
         exit 1
 fi
