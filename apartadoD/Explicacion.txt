@@ -12,3 +12,6 @@ Para que no quede registro de la contraseña utilizaremos el comando 'mysql_conf
 
 Cabe destacar que en el script bash se hace una cosa rara que es hacer una conversión. Basicamente la IA se puso modo profesional y dice que una compañia no reconoce los
 IDS de mi base de datos (lo cual es normal) por lo que el script lo que hace es pasarnos como la simulacion de los ids que darían la compañía. Así que pues nada así se queda
+
+Como hemos mencionado en el apartado C, lo mejor esque se haga esto de 150 vuelos en 150 vuelos, el problema esque no tengo el nivel de script bash como para hacerlo
+y para dejar un fichero hecho por IA que yo no tengo ni idea de como funciona paso.
