@@ -12,7 +12,6 @@ INTO TABLE vuelo
 FIELDS TERMINATED BY '\t'
 ENCLOSED BY '\"'
 LINES TERMINATED BY '\n'
-IGNORE 1 ROWS
 (@iata, codigo_vuelo, id_origen, id_destino, salida_prevista, llegada_prevista)
 SET id_aerolinea = (SELECT id_aerolinea FROM aerolinea WHERE codigo_iata = @iata);
 "
