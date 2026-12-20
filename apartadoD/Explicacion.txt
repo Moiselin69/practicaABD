@@ -1,0 +1,14 @@
+Para realizar este apartado se nos pide crear un procedimiento que lea un archivo .txt llamado datosABD y que lo introduzca en la base de datos. Para generar este fichero 
+pedí a la IA que me generase un .py que recrease este fichero.
+Para importar este fichero se nos deja dos opciones:
+1. Crear un script que lo haga automaticamente
+2. Crear un procedimiento almacenado que lo haga
+
+Vamos a tomar la primera opción ya que la en las nuevas vesiones de MySQL no deja utilizar procedimientos almacenados que carguen ficheros.
+Para ello primero vamos a crear un ROL que se llame 'rol_cargar_ficheros' que tenga los permisos de FILE sobre toda la base de datos y que 
+el permiso de insertar sobre la base de datos de aeropuerto_pnr. Luego crearemos una cuenta llamada 'cuenta_insertarScript' y le asociaremos este rol.
+
+Para que no quede registro de la contraseña utilizaremos el comando 'mysql_config_editor set --login-path=nombreLocalizar --host=localhost --user=nombreUsuario --password'
+
+Cabe destacar que en el script bash se hace una cosa rara que es hacer una conversión. Basicamente la IA se puso modo profesional y dice que una compañia no reconoce los
+IDS de mi base de datos (lo cual es normal) por lo que el script lo que hace es pasarnos como la simulacion de los ids que darían la compañía. Así que pues nada así se queda
