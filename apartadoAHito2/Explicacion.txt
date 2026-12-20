@@ -1,0 +1,12 @@
+La idea con los usuarios de la base de datos es asignarles un rol y a este rol asignarle permisos.
+Tendrá que haber un ABD que pueda gestionar todo de la base de datos pero sin el permiso de crear usuario o modificarlos o los permisos altern, update, select, insert delete 
+en la tabla mysql.user ni en la tabla mysql.db.
+
+Tendrá que haber dos cuentas para poder realizar backups( una que sea un humano y otra que sea el script bash).
+Estas cuentas deberán de tener los permisos necesarios solo para MYSQL DUMP que son 'SELECT' 'SHOW VIEWS' 'PROCESS' 'RELOAD' 'SHOW ROUTINE' 'REPLICATION CLIENT' sobre solo los esquemas
+de aeropuerto_pnr y si se crease en apartados posteriores otra base de datos, sobre esa base de datos tambien.
+
+MySQL deberá de tener Auth_socket por defecto y a mayores habrá que instalar el plugin de validate_password. Al instalarlo para que por fuerza bruta no entren a las cuentas
+he decidido cambiar la longitud de las contraseñas de los nuevos usuarios a quince de esta manera: SET PERSIST validate_password.length = 15;
+
+Todos los usuarios solo se podrán conectar por localhost.
