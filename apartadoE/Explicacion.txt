@@ -1,0 +1,36 @@
+Bueno cabe destacar que el sistema se puede restaurar mediante tres formas.
+1. Copia física completa
+2. Copia lógica completa
+3. Copia lógica parcial.
+3. Copias lógicas incrementales
+
+La primera es una copia tal cual de la base de datos. Esta copia es mucho más rápida que la anteriores y no requiere de bloqueos. 
+Lo malo esque depende mucho de la versión y sistema en el que está alojada la base de datos.
+
+Una copia lógica que se hace con el comando mysqldump lo que hace es copiar el registro de comandos que se han realizado en la base de datos.
+Una copia lógica completa tarda mucho más que una copia física, no guarda la configuración del servidor, y puede tener problemas de bloqueo si se hace en caliente.
+Una copia lógica incremental es como una copia lógica completa con la diferencia de que solo guarda los cambios ocurridos.
+Y una copia lógica parcial es como la completa pero simplemente quedando guardado algunas tablas.
+
+En mi caso he pensado en realizar una copia física completa cada mes, una copia lógica completa cada semana y realizar la copia de los incrementos cada día.
+
+He pensado que la copia física debería de quedarse almacenada 6 meses
+
+La copia lógica completa he pensado que debería de quedarse almacenada 4 semanas (un mes aprox).
+
+La copia lógica incremental he pensado que debería de quedarse almacenada 14 días (2 semanas).
+
+Yo no creo que se conveniente utilizar copias parciales, ya que con la copia lógica completa y las incrementales podría restablecer la base de datos todos días.
+
+Todas las copias instantanemanete que se crean son copiadas a un servidor externo. En local las copias fisicas solo durarían dos meses, las lógicas completas 2 semanas y las incrementales 
+7 días.
+
+La copia física la realizaría el primer día del mes justo antes de la subida de datos. La copia lógica completa la realizaría el primer día de la smemana justo antes de la subida de datos
+y las copias incrementales justo ants de la subida de datos.  
+
+El momento en el que se realiza la copia ya está descrito, pero el momento en el que se restablece la copia depende mucho de la situación y contexto. Por ejemplo si se pierde el disco o se 
+corrompen todos los datos. Pues haría una restauración con la copia física, luego copia lógica y luego con las copias incrementales hasta el punto de fallo.
+
+Si es por una insercción o modificación de datos incorrecta, pérdida de uans pocas tablas o hay que migrar a otro servidor, copia lógica completa y luego copias incrementales.
+
+Ahora si por ejemplo el fallo ha sido hace más de dos semanas, solo copia física y lógica porque incrementales no tenemos guardas y si el fallo ha sido hace seis meses, copia solo física.
